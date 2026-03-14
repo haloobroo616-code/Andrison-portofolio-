@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andrii Panel Store |</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            background: #0a0c10;
+            color: #e5e9f0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #0a0c10 0%, #0e1a2b 50%, #0a0c10 100%);
+        }
+
+        .gradient-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle at center, rgba(0, 100, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: orbFloat 20s ease-in-out infinite;
+            filter: blur(60px);
+        }
+
+        .orb-1 {
+            top: -200px;
+            right: -200px;
+            background: radial-gradient(circle at center, rgba(0, 150, 255, 0.2) 0%, transparent 70%);
+            animation-duration: 25s;
+        }
+
+        .orb-2 {
+            bottom: -200px;
+            left: -200px;
+            background: radial-gradient(circle at center, rgba(0, 80, 200, 0.2) 0%, transparent 70%);
+            animation-duration: 30s;
+        }
+
+        .orb-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle at center, rgba(0, 120, 255, 0.1) 0%, transparent 70%);
+            animation-duration: 35s;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -30px) scale(1.1); }
+            50% { transform: translate(-30px, 50px) scale(0.9); }
+            75% { transform: translate(-50px, -50px) scale(1.05); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(0, 150, 255, 0.3);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #0066ff;
+            animation: particleDrift 15s linear infinite;
+        }
+
+        @keyframes particleDrift {
+            0% {
+                transform: translateY(100vh) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 100, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 100, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glass Card Effect */
+        .glass-card {
+            background: rgba(15, 20, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 100, 255, 0.2);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 150, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 100, 255, 0.3);
+        }
+
+        /* Intro Animation */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0c10;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: introFade 3.5s ease-in-out forwards;
+            pointer-events: none;
+        }
+
+        .intro-content {
+            text-align: center;
+            animation: introZoom 1.5s ease-out forwards;
+        }
+
+        .intro-content h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #66aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0, 150, 255, 0.5);
+        }
+
+        .intro-content p {
+            font-size: 1.8rem;
+            color: #99c2ff;
+            letter-spacing: 2px;
+        }
+
+        @keyframes introZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes introFade {
+            0%, 70% { opacity: 1; visibility: visible; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        /* Profile Section */
+        .profile {
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .profile-img-wrapper {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #0066ff;
+            box-shadow: 0 0 30px rgba(0, 102, 255, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid rgba(0, 102, 255, 0.3);
+            border-radius: 50%;
+            animation: pulseRing 2s ease-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .profile h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #99ccff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            background: rgba(0, 102, 255, 0.15);
+            border: 1px solid rgba(0, 150, 255, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #99ccff;
+            backdrop-filter: blur(5px);
+        }
+
+        .description-box {
+            background: rgba(0, 20, 40, 0.4);
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            border-radius: 24px;
+            padding: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .description-box p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #cbd5e0;
+        }
+
+        .highlight-blue {
+            color: #66aaff;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(102, 170, 255, 0.3);
+        }
+
+        .quote-blue {
+            color: #99c2ff;
+            font-style: italic;
+            border-top: 1px solid rgba(0, 150, 255, 0.2);
+            margin-top: 1rem;
+            padding-top: 1rem;
+        }
+
+        /* Social Section */
+        .social-section {
+            margin: 3rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #0066ff, transparent);
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-card {
+            width: 120px;
+            height: 120px;
+            background: rgba(15, 25, 40, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 150, 255, 0.2);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-card:hover::before {
+            left: 100%;
+        }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            border-color: #0066ff;
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.3);
+        }
+
+        .social-card svg {
+            width: 45px;
+            height: 45px;
+            fill: #66aaff;
+            transition: fill 0.3s;
+        }
+
+        .social-card:hover svg {
+            fill: #99ccff;
+        }
+
+        .social-card span {
+            color: #cbd5e0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Testimonial Button */
+        .testimonial-section {
+            text-align: center;
+            margin: 2rem 0 3rem;
+        }
+
+        .testimonial-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, #0066ff, #0044aa);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.3rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .testimonial-btn:hover::before {
+            left: 100%;
+        }
+
+        .testimonial-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 102, 255, 0.5);
+            background: linear-gradient(135deg, #2277ff, #0055bb);
+        }
+
+        .testimonial-icon {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5));
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .about-text {
+            font-size: 1.3rem;
+            text-align: center;
+            max-width: 700px;
+            color: #cbd5e0;
+            line-height: 1.8;
+        }
+
+        .skill-icons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .skill-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-icon svg {
+            width: 70px;
+            height: 70px;
+            filter: drop-shadow(0 0 10px rgba(0, 102, 255, 0.3));
+            transition: transform 0.3s;
+        }
+
+        .skill-icon:hover svg {
+            transform: scale(1.15) translateY(-5px);
+        }
+
+        .skill-icon span {
+            color: #99ccff;
+            font-weight: 600;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+        }
+
+        .projects-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .projects-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead-blue {
+            color: #66aaff;
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: rgba(0, 102, 255, 0.15);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 100px;
+            border: 1px solid rgba(0, 150, 255, 0.2);
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto 2rem;
+        }
+
+        .price-card {
+            background: rgba(10, 20, 30, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 102, 255, 0.2);
+            border-radius: 20px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 102, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .price-card:hover::before {
+            left: 100%;
+        }
+
+        .price-card:hover {
+            border-color: #0066ff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.2);
+        }
+
+        .ram-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #e5e9f0;
+        }
+
+        .ram-icon {
+            font-size: 1.2rem;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: #66aaff;
+            background: rgba(0, 102, 255, 0.15);
+            padding: 0.35rem 1rem;
+            border-radius: 100px;
+            font-size: 0.95rem;
+        }
+
+        .unlimited-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(0, 50, 100, 0.4));
+            border: 1px solid #0066ff;
+        }
+
+        .unlimited-card .price-tag {
+            background: #0066ff;
+            color: #fff;
+        }
+
+        .btn-order {
+            display: block;
+            width: fit-content;
+            margin: 2rem auto 0;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #0066ff, #0044aa);
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-order::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-order:hover::before {
+            left: 100%;
+        }
+
+        .btn-order:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 102, 255, 0.4);
+            background: linear-gradient(135deg, #2277ff, #0055bb);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(0, 102, 255, 0.2);
+            margin-top: 3rem;
+            color: #99aabb;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .intro-content h1 { font-size: 3rem; }
+            .profile h2 { font-size: 2.2rem; }
+            .price-grid { grid-template-columns: 1fr; }
+            .testimonial-btn { font-size: 1.1rem; padding: 1rem 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+    
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Intro Animation -->
+    <div class="intro-overlay">
+        <div class="intro-content">
+            <h1>ANDRII</h1>
+            <p>PANEL STORE</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile glass-card">
+            <div class="profile-img-wrapper">
+                <div class="profile-img">
+                    <img src="https://i.postimg.cc/PJrs7mRC/quality-restoration-20260312191922746.jpg" alt="Andrii">
+                </div>
+                <div class="pulse-ring"></div>
+            </div>
+            <h2>I,AM ANDRII</h2>
+            
+            <div class="badge-container">
+                <span class="badge">⚡ PANEL MASTER</span>
+                <span class="badge">🔥 DEV WEB</span>
+                <span class="badge">🌐 panel murah</span>
+            </div>
+
+            <div class="description-box">
+                <p>
+                    <span class="highlight-blue">SEDIA PANEL PTERODACTYL BERKUALITAS🔥</span><br>
+                    Menjual panel berkualitas tertinggi dengan garansi mutlak.<br>
+                    <strong>"Kalau ada kendala sama panel, LANGSUNG GANTI tanpa babibu"</strong><br>
+                    <span class="highlight-blue">Also open panel ress termurah sejagat</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="social-section">
+            <h3 class="section-title">CONTACT US</h3>
+            <div class="social-grid">
+                <a href="https://tiktok.com/@andriftgg_" target="_blank" class="social-card">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.94 2.89 2.89 0 0 1 2.31-4.72 2.93 2.93 0 0 1 1.28.3V8.07a6.35 6.35 0 0 0-1.28-.12 6.35 6.35 0 0 0 0 12.7 6.35 6.35 0 0 0 6.36-6.36v-7.2a8.23 8.23 0 0 0 4.77 1.5v-3.4a4.85 4.85 0 0 1-1.52-.2z"/>
+                    </svg>
+                    <span>TikTok</span>
+                </a>
+                <a href="https://youtube.com/@andrigg-script" target="_blank" class="social-card">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M23.5 6.2c-.3-1-1-1.8-2-2-1.7-.5-8.5-.5-8.5-.5s-6.8 0-8.5.5c-.5.2-1 .5-1.3 1-.5 1-.5 3.3-.5 3.3s0 2.3.5 3.3c.3 1 1 1.8 2 2 1.7.5 8.5.5 8.5.5s6.8 0 8.5-.5c1-.2 1.7-1 2-2 .5-1 .5-3.3.5-3.3s0-2.3-.5-3.3zM9.5 15V9l6.5 3-6.5 3z"/>
+                    </svg>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://wa.me/6282251764737" target="_blank" class="social-card">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01zm-7.01 15.24c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c.02 4.54-3.68 8.24-8.22 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.74 2.66 4.21 3.73.59.25 1.05.4 1.41.51.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.31z"/>
+                    </svg>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- NEW: Testimonial Channel Button -->
+        <div class="testimonial-section">
+            <a href="https://whatsapp.com/channel/0029Vb7law57IUYN1PKn8e2l" target="_blank" class="testimonial-btn">
+                <span class="testimonial-icon">📢</span>
+                SALURAN TESTIMONI
+                <span class="testimonial-icon">💬</span>
+            </a>
+            <p style="color: #99aabb; margin-top: 0.8rem; font-size: 0.9rem;">Klik untuk lihat testimoni pelanggan</p>
+        </div>
+
+        <!-- About Section -->
+        <div class="about-section glass-card">
+            <h3 class="section-title">ABOUT ME</h3>
+            <div class="about-content">
+                <p class="about-text">
+                    Saya adalah <span class="highlight-blue">siswa SMP</span> yang menguasai 
+                    <span class="highlight-blue">HTML, CSS, JAVASCRIPT</span>.<br>
+                    Selain itu saya memiliki kemampuan <span class="highlight-blue">Dev web</span>.
+                </p>
+                <div class="skill-icons">
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="#e34c26">
+                            <path d="M4.2 2l1.5 18.6L12 22l6.3-1.4L19.8 2H4.2zm12.8 5.5H9.3l.3 2.8h7.2l-.6 6.2-4.2 1.2-4.2-1.2-.3-3.5h2.1l.1 1.8 2.3.6 2.3-.6.2-2.8H8l-.7-6.6h9.5l-.2 2.1z"/>
+                        </svg>
+                        <span>HTML</span>
+                    </div>
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="#264de4">
+                            <path d="M4.2 2l1.5 18.6L12 22l6.3-1.4L19.8 2H4.2zm11.9 5.5H8.6l.3 2.8h7.2l-.4 5-3.7 1-3.7-1-.2-2.8H8.4l.2 3.5 3.4 1 3.4-1 .4-5.5H8.6l-.3-2.8h8.2l-.2 2.1z"/>
+                        </svg>
+                        <span>CSS</span>
+                    </div>
+                    <div class="skill-icon">
+                        <svg viewBox="0 0 24 24" fill="#f0db4f">
+                            <path d="M4.2 2l1.5 18.6L12 22l6.3-1.4L19.8 2H4.2zm11.4 6.8h-7l.2 2.8h6.7l-.3 3.5-3.1.8-3.1-.8-.2-2.1H8.4l.2 3.5 3.4 1 3.4-1 .4-5.5H8.6l-.2-2.8h8.2l-.2 2.1z"/>
+                        </svg>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section - Price List -->
+        <div class="projects-section glass-card">
+            <div class="projects-header">
+                <h2>MY PROJECT</h2>
+                <div class="subhead-blue">SEDIA PANEL PTERODACTYL BERKUALITAS🔥</div>
+            </div>
+
+            <div class="price-grid">
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%201GB%20harga%20Rp1.000', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 1GB</span>
+                    <span class="price-tag">Rp1.000</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%202GB%20harga%20Rp2.000', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 2GB</span>
+                    <span class="price-tag">Rp2.000</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%203GB%20harga%20Rp2.500', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 3GB</span>
+                    <span class="price-tag">Rp2.500</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%204GB%20harga%20Rp3.000', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 4GB</span>
+                    <span class="price-tag">Rp3.000</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%205GB%20harga%20Rp3.500', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 5GB</span>
+                    <span class="price-tag">Rp3.500</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%206GB%20harga%20Rp4.000', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 6GB</span>
+                    <span class="price-tag">Rp4.000</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%207GB%20harga%20Rp4.500', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 7GB</span>
+                    <span class="price-tag">Rp4.500</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%208GB%20harga%20Rp5.000', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 8GB</span>
+                    <span class="price-tag">Rp5.000</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%209GB%20harga%20Rp5.500', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 9GB</span>
+                    <span class="price-tag">Rp5.500</span>
+                </div>
+                <div class="price-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%2010GB%20harga%20Rp6.000', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">🏷️</span> Ram 10GB</span>
+                    <span class="price-tag">Rp6.000</span>
+                </div>
+                <div class="price-card unlimited-card" onclick="window.open('https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20beli%20panel%20RAM%20UNLIMITED%20harga%20Rp8.000', '_blank')">
+                    <span class="ram-info"><span class="ram-icon">⚡</span> Ram UNLIMITED</span>
+                    <span class="price-tag">Rp8.000</span>
+                </div>
+            </div>
+
+            <a href="https://wa.me/6282251764737?text=Halo%20min%2C%20saya%20mau%20order%20panel" target="_blank" class="btn-order">
+                📲 ORDER VIA WHATSAPP
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Andrii Panel Store • All rights reserved</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
